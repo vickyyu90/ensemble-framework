@@ -1,0 +1,37 @@
+{
+  "experts": [
+    {
+      "name": "hypseek",
+      "views": [
+        {
+          "name": "global",
+          "dimension": 128,
+          "pooling": "single",
+          "unit_sphere": false
+        },
+        {
+          "name": "local",
+          "dimension": 128,
+          "pooling": "attention",
+          "unit_sphere": false
+        }
+      ]
+    },
+    {
+      "name": "sprint",
+      "views": [
+        {
+          "name": "global",
+          "dimension": 1024,
+          "pooling": "single",
+          "unit_sphere": true
+        }
+      ]
+    }
+  ],
+  "hidden_dim": 256,
+  "tasks": [
+    "screening"
+  ],
+  "detach_inputs": true
+}

@@ -1,0 +1,7 @@
+View Ensemble is extracted and generalized from the author's ConGLUDe research
+workspace, primarily conglude/elf_binding.py, scripts/train_joint_screening.py,
+scripts/evaluate_litpcba_mil.py, and conglude/screening_metrics.py.
+The source workspace distributes code under GNU GPL version 3; its LICENSE is
+retained here. The supplied ensemble checkpoint is preserved byte-for-byte.
+HypSeek and SPRINT are constituent experts in the example. Their upstream model
+code, pretrained encoder weights, and dataset assets are not bundled.

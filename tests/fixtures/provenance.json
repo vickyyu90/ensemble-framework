@@ -1,0 +1,11 @@
+{
+  "checkpoint_sha256": "21670b9266d159e8aef524f90b093c2de4596dcdd9b4b073ede1df2bd5b1eafc",
+  "original_source_sha256": "0165c3d2a5585b39f956cc02ddbd5d5bc205f8e4c10b9aec63425c03e8d1294e",
+  "cases": "8 synthetic pairs: full, missing HypSeek, missing SPRINT, global-only, local-only, padding with NaNs",
+  "maximum_absolute_error": {
+    "scores": 0.0,
+    "fused": 0.0,
+    "attention": 0.0
+  },
+  "fixture": "historical_reference.npz"
+}
