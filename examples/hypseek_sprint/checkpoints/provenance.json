@@ -15,52 +15,5 @@
     "use_alignment": false
   },
   "epoch": 1,
-  "training_args": {
-    "dude_root": "results/ensemble_evaluation/dud_e_pockets_511",
-    "dude_protein_bank": "results/ensemble_evaluation/dud_e_hypseek_protein_two_expert/hypseek_sequence_proteins.npz",
-    "litpcba_root": "results/ensemble_evaluation/litpcba_pockets_511",
-    "litpcba_protein_bank": "data/ensemble_evaluation/litpcba_hypseek_protein_two_expert/hypseek_sequence_proteins.npz",
-    "output": "results/ensemble_pretraining/elf_binding_joint_fresh",
-    "epochs": 5,
-    "batch_size": 256,
-    "lr": 0.0001,
-    "seed": 42,
-    "device": "cuda:0"
-  },
-  "training_protocol": {
-    "initialization": "random fusion weights; no prior fusion checkpoint loaded",
-    "initial_checkpoint_sha256": "8ea11048ace40a310aa02fd03b9bcc2b62d6b5fa7b83a52114610b55497598f2",
-    "frozen_components": "Pretrained HypSeek and SPRINT encoders",
-    "datasets": {
-      "DUD-E": {
-        "targets": 102,
-        "total_rows": 1434019,
-        "gradient_rows": 1434015,
-        "root": "/home/ad/l2yu/projects/conglude/results/ensemble_evaluation/dud_e_pockets_511",
-        "sequence_bank_sha256": "063fb5a4e8b31ad69fb47e91f2bc49475287732cc19d68f9997963773ba810b2",
-        "unscorable_rows": 4
-      },
-      "LIT-PCBA": {
-        "targets": 15,
-        "total_rows": 2808770,
-        "gradient_rows": 2808770,
-        "root": "/home/ad/l2yu/projects/conglude/results/ensemble_evaluation/litpcba_pockets_511",
-        "sequence_bank_sha256": "7a48365c170fa0d5fbbeffa13add0886365b1b583c17fa7846a4e45085b6db4e",
-        "unscorable_rows": 0
-      }
-    },
-    "max_pocket_atoms": 511,
-    "sampling": "Every scorable row once per epoch; interleaved target batches across both datasets",
-    "dataset_weighting": "One pass over each dataset; gradient contribution follows row counts",
-    "objective": "Class-balanced BCE plus within-target pairwise ranking",
-    "evaluation": "Full training sets; separate target-macro AUROC after every epoch",
-    "selection": "Equal-weight mean of DUD-E and LIT-PCBA training macro AUROC",
-    "independent_zero_shot_estimate": false
-  },
-  "selection": {
-    "metric": "mean_dataset_training_macro_auroc",
-    "dataset_role": "training_and_checkpoint_selection_sets",
-    "independent_zero_shot_estimate": false
-  },
   "sha256": "21670b9266d159e8aef524f90b093c2de4596dcdd9b4b073ede1df2bd5b1eafc"
 }

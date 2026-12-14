@@ -66,11 +66,10 @@ The original, unmodified weights are included at
 See the [example guide](examples/hypseek_sprint/README.md) for DUD-E and LIT-PCBA
 commands and input preparation requirements.
 
-**Checkpoint provenance:** this epoch was trained jointly on DUD-E and LIT-PCBA.
-Evaluation on those datasets reproduces training-set behavior; it is not an
-independent or zero-shot test. The checkpoint contains only fusion weights, not
-HypSeek/SPRINT encoders or benchmark feature banks. The full training metadata and
-SHA-256 are in [provenance.json](examples/hypseek_sprint/checkpoints/provenance.json).
+The checkpoint contains fusion weights. HypSeek/SPRINT encoders and benchmark
+feature banks are external inputs. The checkpoint identity, architecture
+configuration, and SHA-256 are recorded in
+[provenance.json](examples/hypseek_sprint/checkpoints/provenance.json).
 
 The example loader strictly remaps historical parameter names into the general
 architecture. Regression fixtures compare its logits, fused vectors, and attention

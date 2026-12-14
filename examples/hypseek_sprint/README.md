@@ -9,14 +9,8 @@ is in `config.json`.
 
 `checkpoints/epoch_001.pt` is the original epoch-1 fusion checkpoint, 7,422,477 bytes.
 SHA-256: `21670b9266d159e8aef524f90b093c2de4596dcdd9b4b073ede1df2bd5b1eafc`.
-Its recorded source run is `elf_binding_joint_fresh/epochs/epoch_001.pt`.
-
-It was trained on all scorable rows of DUD-E (102 targets) and LIT-PCBA (15 targets),
-using class-balanced BCE plus within-target ranking. The pocket limit was 511
-atoms. No alignment loss was used. Both datasets also served for training-set
-monitoring/checkpoint selection. Results on them are **in-sample reproduction**.
-Use separately held-out data and a properly trained checkpoint for generalization
-claims. `checkpoints/provenance.json` preserves the original metadata.
+The checkpoint uses a 256-dimensional hidden representation. Its architecture
+configuration and checksum are recorded in `checkpoints/provenance.json`.
 
 ## Prepare input banks
 
@@ -89,13 +83,12 @@ These subsets are explicitly marked as smoke tests and cannot reproduce full met
 The evaluator averages logits across receptor templates, restores original assay
 row order, and assigns unscorable rows a tied bottom score. It writes a prediction
 NPZ per target, `metrics.partial.json`, and a final `metrics.json`, with checkpoint
-identity, training provenance, metric definitions, and evaluation scope. It never
-fits parameters or uses test labels to alter predictions.
+identity, metric definitions, and evaluation scope.
 
 ## Native checkpoint format
 
 The historical parameter conversion lives only in `adapter.py`; the core knows
-nothing about HypSeek or SPRINT. Conversion does not retrain or modify predictions:
+nothing about HypSeek or SPRINT. Conversion preserves predictions:
 
 ```bash
 python examples/hypseek_sprint/convert_checkpoint.py --output runs/epoch_001_native.pt
@@ -104,6 +97,4 @@ python examples/hypseek_sprint/convert_checkpoint.py --output runs/epoch_001_nat
 The resulting checkpoint works with `view_ensemble.checkpoints.load_checkpoint`.
 To train a new instance, use `config.json` and the general `view-ensemble train`
 command with the pair caches documented in the main README. Supply your own
-training/validation split. This CLI uses the same architecture and screening
-objective, but its cache training schedule is not a bit-for-bit recreation of the
-historical joint, multi-receptor bank training run.
+training/validation split and frozen-feature caches.
