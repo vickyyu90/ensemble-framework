@@ -5,13 +5,6 @@ pocket views (128D), together with a SPRINT global view (1024D). HypSeek retains
 spatial coordinates and norms; SPRINT uses unit-sphere geometry. The configuration
 is in `config.json`.
 
-## Included checkpoint
-
-`checkpoints/epoch_001.pt` is the original epoch-1 fusion checkpoint, 7,422,477 bytes.
-SHA-256: `21670b9266d159e8aef524f90b093c2de4596dcdd9b4b073ede1df2bd5b1eafc`.
-The checkpoint uses a 256-dimensional hidden representation. Its architecture
-configuration and checksum are recorded in `checkpoints/provenance.json`.
-
 ## Prepare input banks
 
 The example consumes frozen features, not raw SMILES/PDB files. Generate features
@@ -84,17 +77,3 @@ The evaluator averages logits across receptor templates, restores original assay
 row order, and assigns unscorable rows a tied bottom score. It writes a prediction
 NPZ per target, `metrics.partial.json`, and a final `metrics.json`, with checkpoint
 identity, metric definitions, and evaluation scope.
-
-## Native checkpoint format
-
-The historical parameter conversion lives only in `adapter.py`; the core knows
-nothing about HypSeek or SPRINT. Conversion preserves predictions:
-
-```bash
-python examples/hypseek_sprint/convert_checkpoint.py --output runs/epoch_001_native.pt
-```
-
-The resulting checkpoint works with `view_ensemble.checkpoints.load_checkpoint`.
-To train a new instance, use `config.json` and the general `view-ensemble train`
-command with the pair caches documented in the main README. Supply your own
-training/validation split and frozen-feature caches.

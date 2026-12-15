@@ -10,20 +10,7 @@ supplied `epoch_001.pt`. It runs independently of the original research reposito
 
 ## Method
 
-For each paired view, the model constructs
-`[p, l, p*l, abs(p-l), cosine(p,l), log1p(||p||), log1p(||l||)]`.
-Views with `unit_sphere=true` first normalize both embeddings and replace the two
-radius channels with zero, preserving cosine-based expert geometry.
-
-1. Expert-specific adapters map these interaction features to a common width.
-   Same-width views of the same expert share an adapter.
-2. A shared residual value encoder transforms every view.
-3. Masked attention pools candidate views; single-token views retain the learned
-   transformations. Each multi-view expert merges its views and availability flags.
-4. A learned fusion network combines expert vectors and availability flags, followed
-   by configurable task heads.
-
-Encoders remain frozen: input embeddings are detached by default. Missing experts
+Encoders from each expert remain frozen: input embeddings are detached by default. Missing experts
 and padded candidates are supported; a pair must have at least one available view.
 Native scores are not separately added to the prediction. Attention weights describe
 candidate pooling, not calibrated explanations or confidence.
@@ -45,23 +32,9 @@ Python 3.10+, PyTorch, NumPy, and scikit-learn are required. CPU inference works
 select a suitable PyTorch CUDA build for GPU use. No expert encoder dependencies
 are needed to work with exported embeddings.
 
-## Quick start with three synthetic experts
-
-```bash
-python examples/synthetic.py --output data/toy
-view-ensemble train --config data/toy/config.json \
-  --train data/toy/train.npz --validation data/toy/validation.npz \
-  --epochs 2 --output runs/toy
-view-ensemble evaluate --checkpoint runs/toy/best.pt \
-  --cache data/toy/test.npz --output runs/toy_test
-```
-
-This is a software demonstration with artificial data, not a scientific benchmark.
-Run commands from this repository root. Output directories must be new.
-
 ## HypSeek + SPRINT checkpoint and benchmarks
 
-The original, unmodified weights are included at
+The original weights are included at
 [`examples/hypseek_sprint/checkpoints/epoch_001.pt`](examples/hypseek_sprint/checkpoints/epoch_001.pt).
 See the [example guide](examples/hypseek_sprint/README.md) for DUD-E and LIT-PCBA
 commands and input preparation requirements.
@@ -132,7 +105,6 @@ alone do not prevent scaffold, family, assay, or pretrained-data overlap.
 
 ```text
 src/view_ensemble/       General model, config, losses, cache IO, metrics, CLI
-examples/synthetic.py   Three-expert end-to-end demonstration
 examples/hypseek_sprint/ Model-specific adapter, benchmark evaluator, checkpoint
 tests/                  Regression and integration tests
 ```
