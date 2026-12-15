@@ -1,9 +1,8 @@
-# View Ensemble
+# pocket-aware multi-source ensemble learning for unified protein-ligand representations
 
 A general learned ensemble framework for frozen expert representations. Experts can
 provide one or more views (for example, sequence, structure, or local candidates).
 Expert names, embedding dimensions, views, and task heads are configuration choices.
-**HypSeek + SPRINT is the worked example, not a requirement of the framework.**
 
 The implementation extracts the geometry-aware fusion architecture used by the
 supplied `epoch_001.pt`. It runs independently of the original research repository.
